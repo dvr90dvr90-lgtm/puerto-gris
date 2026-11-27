@@ -2,7 +2,19 @@
 
 Aventura de texto noir de detectives. Escribes lo que quieres hacer; el motor del juego decide qué es posible y una IA (Claude) entiende tus frases y da voz a los sospechosos.
 
-## Cómo jugar
+## Jugar en línea
+
+**https://dvr90dvr90-lgtm.github.io/puerto-gris/** (también desde el móvil, sin instalar nada).
+
+La versión en línea funciona en modo clásico, sin IA. Cada vez que se suben cambios a la rama `main`, GitHub la reconstruye y la publica sola en uno o dos minutos:
+
+```powershell
+git add -A
+git commit -m "Describe el cambio"
+git push
+```
+
+## Cómo jugar en tu ordenador
 
 ```powershell
 npm install
