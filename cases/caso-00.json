@@ -1,0 +1,1715 @@
+{
+  "id": "caso-00",
+  "titulo": "Caso 0 · Números en el pentagrama",
+  "ambiente": "Puerto Gris, una ciudad portuaria ficticia en 1947: lluvia constante, clubes de jazz, prestamistas y policías cansados",
+  "intro": [
+    "Puerto Gris, noviembre de 1947. Son las dos y media de la madrugada y la lluvia golpea los toldos como si tuviera prisa.",
+    "Leo Castillo, dueño del Club Medianoche, te ha sacado de la cama con una llamada: alguien ha vaciado su caja fuerte durante el último pase de la noche. Cuatro mil dólares. La cerradura está intacta y nadie ha visto nada.",
+    "Castillo se ha ido a casa con migraña y una botella de bourbon. Te ha dejado las llaves, a sus dos empleados y una frase: «No quiero a la policía metida en mi club. Encuéntreme ese dinero.»",
+    "Castillo te ha dado doscientos dólares para gastos y un plazo: el sábado por la noche. Si para entonces no tienes un culpable, llamará a la policía y te quedarás sin caso y sin cobrar.",
+    "Tu despacho está en la calle Faro. Allí tienes el teléfono para contratar vigilancias, fichas y análisis, el archivador donde llegan los informes, la pizarra y un sofá para las noches largas. Arriba tienes los sitios a los que puedes ir. Cuanto antes cierres el caso, más cobrarás."
+  ],
+  "inicio": "sala",
+  "inventario_inicial": [],
+  "pizarra_inicial": [
+    "persona:castillo"
+  ],
+  "lugares": {
+    "sala": {
+      "nombre": "Sala del Club Medianoche",
+      "alias": [
+        "sala",
+        "club",
+        "salon",
+        "barra principal",
+        "club medianoche",
+        "medianoche"
+      ],
+      "descripcion": "Mesas vacías con las sillas boca arriba y ceniceros que nadie se ha molestado en vaciar. Al fondo, un piano cerrado duerme bajo un foco que sigue encendido, como si esperase un último bis. Detrás de la barra, entre botellas y un libro de comandas abierto, un hombre con chaleco seca vasos que ya están secos. Un pasillo con olor a puro lleva a la oficina del dueño; otro, perfumado de laca, al camerino. Por la puerta de servicio se cuela el ruido de la lluvia en el callejón.",
+      "salidas": [
+        "oficina",
+        "camerino",
+        "callejon"
+      ],
+      "objetos": [
+        "barra",
+        "piano"
+      ],
+      "personas": [
+        "lou"
+      ],
+      "escena": {
+        "tipo": "club",
+        "rotulo": "Medianoche"
+      },
+      "sonido": {
+        "lluvia": 0.5,
+        "ambiente": "zumbido",
+        "musica": 1
+      },
+      "zonas": [
+        {
+          "ref": "barra",
+          "x": 130,
+          "y": 120,
+          "r": 70,
+          "importante": true
+        },
+        {
+          "ref": "piano",
+          "x": 576,
+          "y": 178,
+          "r": 58,
+          "importante": false
+        }
+      ],
+      "barrio": "club",
+      "entrada": true,
+      "posiciones": {
+        "lou": {
+          "x": 185,
+          "y": 108,
+          "escala": 1,
+          "corte": 147
+        }
+      },
+      "en_frase": "la sala del club",
+      "destino": "Club Medianoche"
+    },
+    "oficina": {
+      "nombre": "Oficina de Castillo",
+      "alias": [
+        "oficina",
+        "oficina de castillo",
+        "despacho de castillo"
+      ],
+      "descripcion": "Un despacho pequeño que huele a puro caro y a moqueta húmeda. Sobre el escritorio de caoba, bajo una lámpara verde, hay papeles revueltos y algo enmarcado que alguien ha dejado boca arriba. En la pared, la caja fuerte tiene la puerta entreabierta, como una boca que se ha quedado sin nada que decir. Tras la persiana, la ciudad se ahoga. La única salida es volver a la sala.",
+      "salidas": [
+        "sala"
+      ],
+      "objetos": [
+        "caja_fuerte",
+        "escritorio"
+      ],
+      "personas": [],
+      "escena": "oficina",
+      "sonido": {
+        "lluvia": 0.8,
+        "ambiente": "reloj",
+        "musica": 0.45
+      },
+      "zonas": [
+        {
+          "ref": "caja_fuerte",
+          "x": 125,
+          "y": 165,
+          "r": 62,
+          "importante": true
+        },
+        {
+          "ref": "escritorio",
+          "x": 340,
+          "y": 200,
+          "r": 62,
+          "importante": false
+        }
+      ],
+      "barrio": "club",
+      "en_frase": "la oficina de Castillo"
+    },
+    "camerino": {
+      "nombre": "Camerino de Vera",
+      "alias": [
+        "camerino",
+        "camerino de vera",
+        "vestuario"
+      ],
+      "descripcion": "Un cuarto estrecho con un espejo rodeado de bombillas, la mitad fundidas. Sobre el tocador, entre polvos y carmín, un vaso de whisky suda en silencio. Hay partituras por todas partes; la que está en lo alto del montón tiene algo garabateado a lápiz en el margen. Frente al espejo, una mujer fuma sin mirarse. El pasillo vuelve a la sala.",
+      "salidas": [
+        "sala"
+      ],
+      "objetos": [
+        "partitura",
+        "tocador"
+      ],
+      "personas": [
+        "vera"
+      ],
+      "escena": "camerino",
+      "sonido": {
+        "lluvia": 0.4,
+        "ambiente": "zumbido",
+        "musica": 0.7
+      },
+      "zonas": [
+        {
+          "ref": "tocador",
+          "x": 470,
+          "y": 182,
+          "r": 34,
+          "importante": false
+        },
+        {
+          "ref": "partitura",
+          "x": 465,
+          "y": 280,
+          "r": 36,
+          "importante": true
+        }
+      ],
+      "barrio": "club",
+      "posiciones": {
+        "vera": {
+          "x": 420,
+          "y": 176,
+          "escala": 1.05
+        }
+      },
+      "en_frase": "el camerino de Vera"
+    },
+    "callejon": {
+      "nombre": "Callejón trasero",
+      "alias": [
+        "callejon",
+        "callejon trasero",
+        "calle",
+        "fuera",
+        "afuera",
+        "puerta trasera"
+      ],
+      "descripcion": "Un callejón estrecho donde la lluvia rebota sobre los adoquines. Una farola parpadea como si dudara. Junto a la puerta de servicio hay dos cubos de basura abollados; uno tiene la tapa tirada en el suelo, como si alguien hubiera tenido prisa. Al fondo se oye el puerto. La puerta de servicio vuelve a la sala.",
+      "salidas": [
+        "sala"
+      ],
+      "objetos": [
+        "cubo"
+      ],
+      "personas": [],
+      "escena": "callejon",
+      "sonido": {
+        "lluvia": 1,
+        "exterior": true,
+        "ambiente": "niebla",
+        "musica": 0.5
+      },
+      "zonas": [
+        {
+          "ref": "cubo",
+          "x": 600,
+          "y": 252,
+          "r": 52,
+          "importante": true
+        }
+      ],
+      "barrio": "club",
+      "en_frase": "el callejón del club"
+    },
+    "muelle": {
+      "nombre": "Café Ancla, muelle nueve",
+      "alias": [
+        "muelle",
+        "cafe ancla",
+        "ancla",
+        "puerto",
+        "muelle nueve",
+        "cafe"
+      ],
+      "escena": "muelle",
+      "sonido": {
+        "lluvia": 0.8,
+        "exterior": true,
+        "ambiente": "olas",
+        "musica": 0.3
+      },
+      "oculto_hasta": [
+        "conoce_muelle"
+      ],
+      "descripcion": "Un café de estibadores con los cristales empañados, a dos pasos del agua. Huele a gasoil, a café requemado y a pescado de ayer. En la mesa del fondo, la única con mantel, un hombre grande con sombrero recibe visitas como un obispo. Por la ventana se ven las grúas dormidas y la niebla tragándose el muelle. El camino de vuelta pasa por el callejón del club.",
+      "salidas": [],
+      "objetos": [],
+      "personas": [
+        "sully"
+      ],
+      "barrio": "puerto",
+      "entrada": true,
+      "posiciones": {
+        "sully": {
+          "x": 610,
+          "y": 186,
+          "escala": 0.95,
+          "corte": 262
+        }
+      },
+      "en_frase": "el Café Ancla",
+      "destino": "Café Ancla (muelle)"
+    },
+    "despacho": {
+      "nombre": "Mi despacho",
+      "alias": [
+        "despacho",
+        "mi despacho",
+        "mi oficina",
+        "agencia",
+        "calle faro",
+        "casa"
+      ],
+      "barrio": "despacho",
+      "escena": "despacho",
+      "sonido": {
+        "lluvia": 0.6,
+        "ambiente": "reloj",
+        "musica": 0.9
+      },
+      "descripcion": "Tu despacho en la calle Faro: un tercer piso sin ascensor con tu nombre al revés en el cristal de la puerta. Un escritorio con el teléfono y la máquina de escribir, un archivador con los informes que te van llegando, un sofá de cuero cuarteado y, en la pared, el corcho donde clavas lo que sabes. El neón del bar de enfrente tiñe de rojo la persiana.",
+      "salidas": [],
+      "objetos": [],
+      "personas": [],
+      "en_frase": "mi despacho",
+      "destino": "Mi despacho"
+    }
+  },
+  "objetos": {
+    "barra": {
+      "nombre": "la barra",
+      "alias": [
+        "barra",
+        "botellas",
+        "vasos"
+      ],
+      "descripcion": "Caoba gastada, botellas en fila y un libro de cuentas con las comandas de la noche. A las doce menos cuarto hay apuntado un whisky doble «para el camerino».",
+      "no_coger": "Tendrías que llevarte medio edificio.",
+      "al_examinar": {
+        "pista": "p_comanda"
+      }
+    },
+    "piano": {
+      "nombre": "el piano",
+      "alias": [
+        "piano"
+      ],
+      "descripcion": "Un piano vertical con la tapa cerrada y quemaduras de cigarrillo en la madera. Alguien ha dejado encima un vaso vacío. Nada más.",
+      "no_coger": "Ni con cuatro estibadores."
+    },
+    "caja_fuerte": {
+      "nombre": "la caja fuerte",
+      "alias": [
+        "caja fuerte",
+        "caja",
+        "fuerte",
+        "cerradura"
+      ],
+      "descripcion": "Una caja Mosler de buen acero. Pasas los dedos por la rueda de la combinación y por las bisagras: ni un arañazo, ni una marca de palanca. Quien la abrió conocía los números. Dentro solo queda un fajo de facturas y el olor del dinero que ya no está.",
+      "no_coger": "Pesa más que tu coche.",
+      "al_examinar": {
+        "pista": "p_caja"
+      }
+    },
+    "escritorio": {
+      "nombre": "el escritorio",
+      "alias": [
+        "escritorio",
+        "mesa",
+        "cajones"
+      ],
+      "descripcion": "Facturas, una agenda y una foto enmarcada: Castillo y Vera, la cantante, sonriendo en una terraza al sol. En la esquina, con tinta: «Para mi canción favorita». En los cajones no hay nada que valga la pena.",
+      "no_coger": "No cabe en la gabardina.",
+      "al_examinar": {
+        "pista": "p_foto"
+      }
+    },
+    "partitura": {
+      "nombre": "una partitura",
+      "alias": [
+        "partitura",
+        "partituras",
+        "pentagrama",
+        "musica",
+        "papel"
+      ],
+      "descripcion": "«Lluvia sobre el muelle», una balada. En el margen, escrito a lápiz con letra apretada: 12 – 31 – 7. No son notas musicales. El papel está manchado de un cerco de vaso todavía húmedo.",
+      "cogible": true,
+      "al_coger": "Doblas la partitura con cuidado y la guardas en el bolsillo interior.",
+      "al_examinar": {
+        "pista": "p_partitura"
+      }
+    },
+    "tocador": {
+      "nombre": "el tocador",
+      "alias": [
+        "tocador",
+        "espejo",
+        "vaso de whisky",
+        "vaso"
+      ],
+      "descripcion": "Polvos, carmín, horquillas y un vaso de whisky con el hielo derretido. En el borde del vaso no hay ni rastro de carmín: nadie lo ha probado.",
+      "no_coger": "No es momento de redecorar.",
+      "al_examinar": {
+        "pista": "p_vaso"
+      }
+    },
+    "cubo": {
+      "nombre": "un cubo de basura",
+      "alias": [
+        "cubo",
+        "cubos",
+        "basura",
+        "cubo de basura"
+      ],
+      "descripcion": "Revuelves entre cáscaras de limón, colillas y periódicos mojados. Abajo del todo, una nota arrugada pero todavía legible.",
+      "descripcion_tras": "Solo basura mojada. Lo interesante ya lo tienes.",
+      "no_coger": "No, gracias.",
+      "al_examinar": {
+        "da_objeto": "nota",
+        "pista": "p_nota"
+      }
+    },
+    "nota": {
+      "nombre": "la nota arrugada",
+      "alias": [
+        "nota",
+        "nota arrugada",
+        "mensaje"
+      ],
+      "descripcion": "Papel barato, letra grande y torcida: «Lou, tienes hasta el viernes. Tres mil o hablamos con tus rodillas. —S.»",
+      "cogible": true,
+      "imagen": "nota"
+    }
+  },
+  "pistas": {
+    "p_caja": {
+      "titulo": "Caja fuerte sin forzar",
+      "texto": "La caja se abrió con la combinación. Quien lo hizo conocía los números o sabía dónde encontrarlos.",
+      "imagen": "caja_fuerte"
+    },
+    "p_foto": {
+      "titulo": "Castillo y Vera",
+      "texto": "Una foto dedicada en el despacho: Castillo y la cantante tienen una relación más que profesional.",
+      "imagen": "foto",
+      "alias": [
+        "foto de castillo",
+        "foto dedicada",
+        "foto enmarcada"
+      ]
+    },
+    "p_partitura": {
+      "titulo": "Números en la partitura",
+      "texto": "En una partitura del camerino de Vera alguien escribió a lápiz: 12 – 31 – 7. Tiene un cerco de vaso húmedo.",
+      "imagen": "partitura"
+    },
+    "p_vaso": {
+      "titulo": "Un whisky sin tocar",
+      "texto": "En el tocador de Vera hay un whisky con el hielo derretido y sin marca de carmín. Alguien se lo llevó y nadie se lo bebió.",
+      "imagen": "vaso",
+      "otorga": [
+        "sabe_copa"
+      ]
+    },
+    "p_comanda": {
+      "titulo": "Comanda de las 23:45",
+      "texto": "El libro de la barra registra un whisky doble «para el camerino» a las doce menos cuarto, poco antes del último pase.",
+      "imagen": "recibo",
+      "alias": [
+        "comanda",
+        "libro de comandas"
+      ],
+      "otorga": [
+        "sabe_copa"
+      ]
+    },
+    "p_nota": {
+      "titulo": "Nota de «S.»",
+      "texto": "En la basura del callejón: «Lou, tienes hasta el viernes. Tres mil o hablamos con tus rodillas. —S.»",
+      "imagen": "nota",
+      "alias": [
+        "nota de sully"
+      ]
+    },
+    "p_lou_camerino": {
+      "titulo": "Vera: Lou estuvo en el camerino",
+      "texto": "Vera admite que Lou le llevó un whisky al camerino antes del último pase y se quedó allí mientras ella se cambiaba detrás del biombo.",
+      "imagen": "declaracion"
+    },
+    "p_combinacion": {
+      "titulo": "Vera: la combinación está en la partitura",
+      "texto": "Vera admite que Castillo apunta la combinación en su partitura porque es incapaz de recordar números.",
+      "imagen": "declaracion"
+    },
+    "p_lou_miente": {
+      "titulo": "Lou mintió sobre la barra",
+      "texto": "Lou acaba admitiendo que sí salió de la barra: llevó la copa al camerino de Vera.",
+      "imagen": "declaracion"
+    },
+    "p_lou_deuda": {
+      "titulo": "Lou debe dinero a Sully",
+      "texto": "Lou reconoce que le debe dinero a Sully, un prestamista del puerto que no tiene paciencia.",
+      "imagen": "declaracion"
+    },
+    "p_llamada": {
+      "titulo": "Una llamada a las 04:20",
+      "texto": "El micrófono de la sala grabó a Lou llamando a «Sully»: «Lo tengo, todo. Mañana a las once en el Café Ancla, en el muelle nueve.»",
+      "imagen": "telefono",
+      "alias": [
+        "llamada",
+        "grabacion",
+        "cinta"
+      ]
+    },
+    "p_lou_bolsa": {
+      "titulo": "Lou y la bolsa de deporte",
+      "texto": "De madrugada, después de cerrar, Lou sacó una bolsa de deporte de la cámara del hielo de la barra y se la llevó por la puerta de servicio.",
+      "imagen": "maleta",
+      "alias": [
+        "bolsa",
+        "bolsa de deporte",
+        "fotos de la sala"
+      ]
+    },
+    "p_entrega": {
+      "titulo": "La entrega en el Café Ancla",
+      "texto": "A las 11:00 del día 1, Lou le pasó una bolsa de deporte por debajo de la mesa a un hombre grande con sombrero y cicatriz, en el Café Ancla del muelle nueve. Foto de Mickey.",
+      "imagen": "foto",
+      "alias": [
+        "entrega",
+        "foto de la entrega",
+        "foto de mickey",
+        "foto de sully",
+        "foto"
+      ]
+    },
+    "p_lou_ficha": {
+      "titulo": "Ficha policial de Lou",
+      "texto": "Lou Brennan fue multado en 1945 por apuestas ilegales en el hipódromo.",
+      "imagen": "documento",
+      "alias": [
+        "ficha de lou",
+        "antecedentes de lou"
+      ]
+    },
+    "p_sully_ficha": {
+      "titulo": "Ficha de Sully Moretti",
+      "texto": "Salvatore «Sully» Moretti, prestamista. Dos detenciones por extorsión, ninguna condena. Atiende en el Café Ancla, muelle nueve.",
+      "imagen": "documento",
+      "alias": [
+        "ficha de sully",
+        "antecedentes de sully"
+      ]
+    },
+    "p_huellas_partitura": {
+      "titulo": "Huellas en la partitura",
+      "texto": "El laboratorio encontró huellas frescas de Lou Brennan en el margen de la partitura, justo sobre los números de la combinación.",
+      "imagen": "huella",
+      "alias": [
+        "huellas",
+        "informe del laboratorio"
+      ]
+    },
+    "p_sully_cobro": {
+      "titulo": "Sully: Lou le pagó",
+      "texto": "Sully admite que Lou le pagó tres mil dólares la mañana después del robo.",
+      "imagen": "declaracion"
+    },
+    "p_lou_confiesa": {
+      "titulo": "Lou confiesa",
+      "texto": "Ante la foto de la entrega, Lou admite que robó el dinero para pagar a Sully.",
+      "imagen": "declaracion"
+    },
+    "p_vera_lou": {
+      "titulo": "Grabación del camerino",
+      "alias": [
+        "grabacion del camerino",
+        "cinta del camerino",
+        "beso"
+      ],
+      "texto": "El micrófono del camerino grabó a Vera y a Lou: «Te dije que dejaría la partitura encima, no que la dejaras manchada de whisky.» Y un beso.",
+      "imagen": "telefono",
+      "otorga": [
+        "sabe_lio"
+      ]
+    },
+    "p_vera_visita": {
+      "titulo": "Vera en la pensión de Lou",
+      "alias": [
+        "pension",
+        "visita",
+        "foto de la pension"
+      ],
+      "texto": "El día 2, a las 14:00, Vera fue a la pensión de la calle Faro donde vive Lou y salió dos horas después.",
+      "imagen": "foto",
+      "otorga": [
+        "sabe_lio"
+      ]
+    },
+    "p_vera_confiesa": {
+      "titulo": "Vera confiesa",
+      "texto": "Vera admite que dejó la partitura con la combinación encima del montón para que Lou la leyera.",
+      "imagen": "declaracion"
+    }
+  },
+  "personas": {
+    "castillo": {
+      "nombre": "Leo Castillo",
+      "rol": "Dueño del Club Medianoche (tu cliente)",
+      "aspecto_corto": "Leo Castillo",
+      "descripcion": "Cincuenta años, traje de raya diplomática y la sonrisa de alguien que ha comprado a medio ayuntamiento. Esta noche se ha ido a casa.",
+      "presentacion": "Castillo no está aquí.",
+      "declaracion": "Abrí la caja a las once para guardar la recaudación. Al cerrar, a la una y media, estaba vacía.",
+      "personalidad": "Arrogante, impaciente.",
+      "retrato": {
+        "piel": "media",
+        "pelo": "engominado",
+        "color_pelo": "gris",
+        "bigote": true,
+        "ropa": "traje",
+        "cuello": "corbata",
+        "cara": "ancha",
+        "cigarro": true
+      },
+      "hechos": [],
+      "animo": "neutral",
+      "voz": {
+        "genero": "m",
+        "tono": 0.85,
+        "velocidad": 0.95
+      },
+      "rol_corto": "Dueño del club"
+    },
+    "lou": {
+      "nombre": "Lou Brennan",
+      "rol": "Barman del club",
+      "aspecto_corto": "un barman con chaleco",
+      "alias": [
+        "lou",
+        "brennan",
+        "barman",
+        "camarero"
+      ],
+      "descripcion": "Treinta y tantos, chaleco negro y una sonrisa que llega tarde a los ojos. Tiene las uñas mordidas hasta la carne y no deja de mirar hacia la puerta.",
+      "presentacion": "El barman deja el trapo y te tiende una mano húmeda. «Lou Brennan, para servirle. El jefe ya me avisó de que vendría.»",
+      "declaracion": "No me moví de la barra en toda la noche, jefe. Pregúntele a cualquiera. Yo sirvo copas, no abro cajas fuertes.",
+      "personalidad": "Simpático en exceso, habla rápido, hace chistes malos cuando se pone nervioso. Llama «jefe» a todo el mundo.",
+      "actitud": "Oculta que estuvo en el camerino y que tiene deudas. Al principio colabora con entusiasmo. Si le pillan en una contradicción se pone a la defensiva, suda y minimiza.",
+      "trasfondo": "Lleva cuatro años en el club. Le gustan las carreras de caballos. Vive solo en una pensión del puerto.",
+      "temas": [
+        "la noche",
+        "Vera",
+        "Castillo",
+        "la caja fuerte"
+      ],
+      "evasivas": [
+        "*Se encoge de hombros y vuelve a secar el mismo vaso.* Ni idea, jefe. Yo aquí, a lo mío.",
+        "Eso tendría que preguntárselo a otro. Yo solo pongo copas.",
+        "*Se ríe demasiado alto.* ¿Me ve cara de saber algo?"
+      ],
+      "retrato": {
+        "piel": "clara",
+        "pelo": "corto",
+        "color_pelo": "castano",
+        "ropa": "camarero",
+        "cuello": "pajarita",
+        "cara": "fina"
+      },
+      "hechos": [
+        {
+          "id": "h_lou_pase",
+          "texto": "El último pase de Vera empezó a las doce y cuarto, como siempre. El jefe estaba en su mesa con unos tipos de la aduana. Yo detrás de la barra, toda la noche.",
+          "resumen": "El último pase empezó a las 00:15. Castillo estaba con unos clientes. Lou insiste en que no salió de la barra.",
+          "palabras": [
+            "noche",
+            "pase",
+            "hora",
+            "donde",
+            "estaba",
+            "haciendo",
+            "castillo",
+            "jefe"
+          ],
+          "emocion": "incomodo"
+        },
+        {
+          "id": "h_lou_admite",
+          "texto": "*Se pasa el trapo por la frente.* Vale, vale. Le llevé un whisky a Vera antes del pase. Un minuto. Eso no es salir de la barra, es hacer mi trabajo.",
+          "resumen": "Admite que llevó un whisky al camerino de Vera antes del último pase, aunque dice que solo fue «un minuto».",
+          "requiere": [
+            "hecho:h_vera_copa"
+          ],
+          "palabras": [
+            "camerino",
+            "mentira",
+            "mintio",
+            "minti",
+            "mientes",
+            "salio",
+            "saliste",
+            "vera dice",
+            "llevaste"
+          ],
+          "pista": "p_lou_miente",
+          "emocion": "nervioso",
+          "esquiva": "¿El camerino? *Se ríe demasiado alto.* Yo no piso esa zona, jefe. Allí manda Vera.",
+          "emocion_esquiva": "nervioso"
+        },
+        {
+          "id": "h_lou_deuda",
+          "texto": "¿Sully? *Traga saliva.* Le debo algo de pasta, como medio Puerto Gris. Eso no me convierte en ladrón, jefe.",
+          "resumen": "Reconoce que le debe dinero a Sully, el prestamista, pero niega el robo.",
+          "requiere": [
+            "pista:p_nota"
+          ],
+          "palabras": [
+            "sully",
+            "deuda",
+            "debes",
+            "debe",
+            "prestamista",
+            "rodillas",
+            "viernes",
+            "nota"
+          ],
+          "pista": "p_lou_deuda",
+          "emocion": "asustado",
+          "esquiva": "¿Deudas? ¿Yo? *Se seca las manos en el chaleco.* Estoy al día con todo el mundo, jefe.",
+          "emocion_esquiva": "nervioso"
+        },
+        {
+          "id": "h_lou_confiesa",
+          "requiere": [
+            "pista:p_entrega"
+          ],
+          "texto": "*Se le cae el vaso.* ¿Me han estado siguiendo? *Se sienta en un taburete, sin fuerzas.* Sully me iba a romper las rodillas el viernes, jefe. Era eso o el agua del muelle. Pensaba devolverlo... algún día.",
+          "resumen": "Confiesa: robó el dinero para pagar a Sully, que le amenazaba.",
+          "palabras": [
+            "sully",
+            "bolsa",
+            "maleta",
+            "cafe",
+            "ancla",
+            "muelle",
+            "entrega",
+            "foto",
+            "once"
+          ],
+          "emocion": "asustado",
+          "pista": "p_lou_confiesa"
+        }
+      ],
+      "animo": "incomodo",
+      "voz": {
+        "genero": "m",
+        "tono": 1.05,
+        "velocidad": 1.08
+      },
+      "temas_conv": [
+        {
+          "id": "t_lou_vera",
+          "sobre": [
+            "vera"
+          ],
+          "palabras": [
+            "vera",
+            "cantante"
+          ],
+          "emocion": "incomodo",
+          "respuestas": [
+            "¿Vera? Canta como los ángeles y trata a la gente como el diablo. Pero buena chica, ¿eh? No vaya a pensar.",
+            "*Baja la voz.* Entre usted y yo, el jefe y ella... bueno, eso no es asunto mío."
+          ]
+        },
+        {
+          "id": "t_lou_castillo",
+          "sobre": [
+            "castillo"
+          ],
+          "palabras": [
+            "castillo",
+            "jefe",
+            "dueno",
+            "leo",
+            "patron"
+          ],
+          "respuestas": [
+            "El señor Castillo es un buen patrón. Paga tarde, pero paga.",
+            "Esta noche estaba de mal humor. Los de la aduana le apretaban las tuercas."
+          ]
+        },
+        {
+          "id": "t_lou_trabajo",
+          "palabras": [
+            "trabajo",
+            "anos",
+            "sueldo",
+            "tu vida",
+            "quien eres"
+          ],
+          "respuestas": [
+            "Cuatro años detrás de esta barra, jefe. Conozco cada mancha de la madera.",
+            "Se gana poco, pero las propinas en noches de lleno no están mal."
+          ],
+          "emocion": "sonriente"
+        },
+        {
+          "id": "t_lou_caballos",
+          "palabras": [
+            "caballos",
+            "carreras",
+            "apuestas",
+            "apostar",
+            "hipodromo"
+          ],
+          "respuestas": [
+            "*Sonríe demasiado.* ¿Los caballos? Una afición, nada serio. Un dólar aquí, otro allá.",
+            "Ayer perdió el mío por una nariz. Una nariz, jefe. Así es la vida."
+          ],
+          "emocion": "nervioso"
+        },
+        {
+          "id": "t_lou_caja",
+          "sobre": [
+            "caja_fuerte",
+            "p_caja"
+          ],
+          "palabras": [
+            "caja",
+            "fuerte",
+            "combinacion",
+            "robo",
+            "robaron",
+            "cuatro mil"
+          ],
+          "respuestas": [
+            "Yo de esa caja solo sé que existe, jefe. La combinación la tiene el señor Castillo en la cabeza... o eso dice.",
+            "Cuatro mil pavos. *Silba.* Con eso uno se compra una vida nueva. No es que yo lo haya pensado, ¿eh?"
+          ],
+          "emocion": "incomodo"
+        },
+        {
+          "id": "t_lou_callejon",
+          "sobre": [
+            "callejon",
+            "cubo"
+          ],
+          "palabras": [
+            "callejon",
+            "basura",
+            "puerta trasera"
+          ],
+          "respuestas": [
+            "Saco la basura al final de la noche, como siempre. ¿Por qué lo pregunta?"
+          ],
+          "emocion": "incomodo"
+        },
+        {
+          "id": "t_lou_bebida",
+          "palabras": [
+            "ponme",
+            "sirveme",
+            "invita",
+            "trago",
+            "algo de beber",
+            "bourbon"
+          ],
+          "respuestas": [
+            "*Te sirve dos dedos de bourbon sin preguntar.* Invita la casa. Que no se entere el jefe.",
+            "Otro, marchando. Usted sí que sabe trabajar, jefe."
+          ],
+          "emocion": "sonriente"
+        },
+        {
+          "id": "t_lou_comanda",
+          "sobre": [
+            "p_comanda",
+            "barra"
+          ],
+          "palabras": [
+            "libro",
+            "comanda",
+            "comandas",
+            "cuentas"
+          ],
+          "respuestas": [
+            "Lo apunto todo, jefe. El señor Castillo es muy suyo con las cuentas."
+          ],
+          "emocion": "incomodo"
+        }
+      ],
+      "reacciones": {
+        "acusacion": [
+          "*Deja caer el trapo.* ¿Yo? Jefe, yo sirvo copas. Si quiere acusarme, traiga algo más que esa mirada.",
+          "Eso es muy feo de decir sin pruebas, jefe. Muy feo."
+        ],
+        "amenaza": [
+          "Tranquilo, tranquilo. No hace falta ponerse así. Pregunte lo que quiera.",
+          "*Levanta las manos.* Eh, que yo colaboro, ¿eh? Colaboro."
+        ],
+        "saludo": [
+          "Buenas, jefe. ¿Le pongo algo?",
+          "¿Otra vez por aquí? Esto se anima."
+        ],
+        "despedida": [
+          "Aquí estaré. Siempre estoy aquí."
+        ],
+        "halago": [
+          "*Se le ilumina la cara.* Hombre, gracias. No todo el mundo aprecia un buen barman."
+        ]
+      },
+      "emociones_reaccion": {
+        "acusacion": "nervioso",
+        "amenaza": "asustado",
+        "saludo": "sonriente",
+        "halago": "sonriente"
+      },
+      "horario": "19:00-05:00",
+      "rol_corto": "Barman"
+    },
+    "vera": {
+      "nombre": "Vera Lane",
+      "rol": "Cantante del club",
+      "aspecto_corto": "una cantante frente al espejo",
+      "alias": [
+        "vera",
+        "lane",
+        "cantante"
+      ],
+      "descripcion": "Pelo oscuro recogido, vestido de lentejuelas y unos ojos que ya lo han visto todo dos veces. Fuma con boquilla y te mira a través del espejo.",
+      "presentacion": "La mujer gira despacio en el taburete. «Usted debe de ser el sabueso de Leo. Pase, pero no toque las flores, están de luto.»",
+      "declaracion": "Canté, bebí y esperé a que alguien me llevara a casa. No sé nada de cajas fuertes. Las cajas fuertes son cosa de Leo.",
+      "personalidad": "Fría, irónica, cansada. Contesta con frases cortas y cortantes. Protege su relación con Castillo pero no es tonta: si le das un buen motivo, colabora.",
+      "actitud": "Tiene un lío con Lou y sabía que debía dinero a Sully. Dejó a propósito la partitura con la combinación encima del montón para que Lou la leyera. Lo niega todo con ironía; si le enseñan pruebas de su relación con Lou, lo admite; si le enseñan la grabación del camerino, confiesa que le ayudó.",
+      "trasfondo": "Canta en el Medianoche desde hace dos años. Vino de Nueva Orleans. Castillo le paga el apartamento, pero ella está enamorada de Lou.",
+      "temas": [
+        "la noche",
+        "Castillo",
+        "quién entró en el camerino"
+      ],
+      "evasivas": [
+        "*Expulsa el humo despacio.* Esa pregunta no tiene música, detective.",
+        "Pregúntele a Leo. Yo solo canto.",
+        "*Se mira las uñas.* Qué aburrido es usted."
+      ],
+      "retrato": {
+        "piel": "palida",
+        "pelo": "recogido",
+        "color_pelo": "negro",
+        "ropa": "vestido",
+        "cuello": "perlas",
+        "labios": true,
+        "pendientes": true,
+        "cara": "fina",
+        "cigarro": true
+      },
+      "hechos": [
+        {
+          "id": "h_vera_copa",
+          "texto": "*Suspira.* Sí, Lou me trajo un whisky antes del último pase. Es su trabajo, ¿no? Lo dejó en el tocador y se quedó un momento mientras yo me cambiaba detrás del biombo. Ni lo probé.",
+          "resumen": "Admite que Lou le llevó un whisky hacia las 23:45 y se quedó en el camerino mientras ella se cambiaba detrás del biombo.",
+          "palabras": [
+            "camerino",
+            "entro",
+            "alguien",
+            "visita",
+            "copa",
+            "whisky",
+            "lou",
+            "vaso",
+            "quien",
+            "noche"
+          ],
+          "pista": "p_lou_camerino",
+          "emocion": "incomodo",
+          "requiere": [
+            "sabe_copa"
+          ],
+          "esquiva": "¿Visitas? *Expulsa el humo hacia el techo.* Aquí no entra nadie sin llamar, detective. Ni siquiera usted debería.",
+          "emocion_esquiva": "burlon"
+        },
+        {
+          "id": "h_vera_combinacion",
+          "texto": "*Aplasta el cigarrillo.* Está bien. Leo es un desastre con los números. Apunta la combinación en mi partitura porque dice que nadie mira la música. Por lo visto, alguien sí.",
+          "resumen": "Castillo apunta la combinación de la caja fuerte en la partitura de Vera.",
+          "requiere": [
+            "pista:p_partitura"
+          ],
+          "palabras": [
+            "partitura",
+            "numeros",
+            "combinacion",
+            "12",
+            "31",
+            "lapiz",
+            "pentagrama"
+          ],
+          "pista": "p_combinacion",
+          "emocion": "enfadado",
+          "esquiva": "¿Combinaciones? *Sonríe con media boca.* Yo solo me sé las de acordes, detective.",
+          "emocion_esquiva": "burlon"
+        },
+        {
+          "id": "h_vera_castillo",
+          "texto": "Leo y yo... digamos que me paga algo más que el sueldo. No necesito robarle: me lo da él.",
+          "resumen": "Reconoce su relación con Castillo. Dice que no necesita robarle.",
+          "palabras": [
+            "castillo",
+            "leo",
+            "relacion",
+            "foto",
+            "amante",
+            "jefe",
+            "dinero"
+          ],
+          "emocion": "burlon"
+        },
+        {
+          "id": "h_vera_lio",
+          "requiere": [
+            "sabe_lio"
+          ],
+          "texto": "*Deja la boquilla en el cenicero y te mira por fin a la cara.* Sí. Lou y yo. Leo me paga el piso, pero Lou me hace reír. ¿Contento? Ahora ya tiene algo que contarle a mi casero.",
+          "resumen": "Admite que tiene una relación con Lou a espaldas de Castillo.",
+          "palabras": [
+            "amante",
+            "lio",
+            "relacion",
+            "pension",
+            "novio",
+            "juntos",
+            "beso",
+            "besaste",
+            "enamorada",
+            "acostais",
+            "calle faro"
+          ],
+          "emocion": "enfadado",
+          "esquiva": "¿Lou y yo? *Se ríe demasiado deprisa.* Por favor, detective. Sirve copas.",
+          "emocion_esquiva": "incomodo"
+        },
+        {
+          "id": "h_vera_complice",
+          "requiere": [
+            "pista:p_vera_lou"
+          ],
+          "texto": "*Se queda muy quieta. La ceniza del cigarrillo cae sobre el vestido y no se mueve.* Le iban a romper las piernas. Leo tiene más dinero del que puede contar. Yo solo dejé una partitura encima de un montón... No es un delito, ¿verdad?",
+          "resumen": "Confiesa que dejó la partitura con la combinación a la vista a propósito para que Lou la leyera.",
+          "palabras": [
+            "encima",
+            "a proposito",
+            "dejaste",
+            "ayudaste",
+            "ayudarle",
+            "cinta",
+            "grabacion",
+            "microfono",
+            "manchada"
+          ],
+          "emocion": "triste",
+          "pista": "p_vera_confiesa"
+        }
+      ],
+      "animo": "burlon",
+      "voz": {
+        "genero": "f",
+        "tono": 0.92,
+        "velocidad": 0.92
+      },
+      "temas_conv": [
+        {
+          "id": "t_vera_lou",
+          "sobre": [
+            "lou"
+          ],
+          "palabras": [
+            "lou",
+            "barman",
+            "camarero"
+          ],
+          "respuestas": [
+            "Lou es amable. Demasiado amable. Los hombres así siempre quieren algo.",
+            "Últimamente anda raro. Mira mucho hacia la puerta, como si esperara a alguien que no quiere ver."
+          ],
+          "emocion": "burlon"
+        },
+        {
+          "id": "t_vera_cantar",
+          "palabras": [
+            "cantar",
+            "cantas",
+            "cancion",
+            "musica",
+            "nueva orleans",
+            "voz",
+            "pase",
+            "actuacion"
+          ],
+          "respuestas": [
+            "Canto desde los quince. En Nueva Orleans aprendí que el público solo escucha cuando estás triste.",
+            "El último pase es el mejor. La gente ya está demasiado borracha para hablar."
+          ]
+        },
+        {
+          "id": "t_vera_flores",
+          "palabras": [
+            "flores",
+            "ramo",
+            "luto"
+          ],
+          "respuestas": [
+            "Me las regaló un admirador. Duraron menos que él."
+          ],
+          "emocion": "burlon"
+        },
+        {
+          "id": "t_vera_caja",
+          "sobre": [
+            "caja_fuerte",
+            "p_caja",
+            "oficina"
+          ],
+          "palabras": [
+            "caja",
+            "robo",
+            "robaron",
+            "dinero",
+            "despacho",
+            "oficina"
+          ],
+          "respuestas": [
+            "¿Por qué iba a saber yo nada de la caja de Leo? Yo no piso su despacho. Huele a puro y a contabilidad.",
+            "Cuatro mil dólares. Leo los ganará otra vez el sábado. No llore por él."
+          ]
+        },
+        {
+          "id": "t_vera_ciudad",
+          "palabras": [
+            "ciudad",
+            "lluvia",
+            "puerto",
+            "llueve"
+          ],
+          "respuestas": [
+            "En Puerto Gris llueve tanto que hasta los pecados se oxidan."
+          ],
+          "emocion": "burlon"
+        },
+        {
+          "id": "t_vera_espejo",
+          "palabras": [
+            "espejo",
+            "bombillas",
+            "tocador"
+          ],
+          "respuestas": [
+            "Leo prometió arreglar esas bombillas en primavera. De hace dos años."
+          ]
+        }
+      ],
+      "reacciones": {
+        "acusacion": [
+          "*Se ríe sin ganas.* ¿Yo? Leo me da todo lo que le pido. Robar sería de mal gusto.",
+          "Cuidado, detective. Esa clase de frases se pagan."
+        ],
+        "amenaza": [
+          "Las amenazas me aburren. Y usted empieza a aburrirme."
+        ],
+        "saludo": [
+          "Detective.",
+          "*Te mira por el espejo.* Vuelve el sabueso."
+        ],
+        "despedida": [
+          "Cierre al salir. Y no vuelva sin flores."
+        ],
+        "halago": [
+          "*Sonríe por primera vez.* Halagos. Por fin alguien con modales."
+        ]
+      },
+      "emociones_reaccion": {
+        "acusacion": "enfadado",
+        "amenaza": "burlon",
+        "halago": "sonriente"
+      },
+      "horario": "19:00-05:00",
+      "rol_corto": "Cantante"
+    },
+    "sully": {
+      "nombre": "Salvatore «Sully» Moretti",
+      "rol": "Prestamista del puerto",
+      "aspecto_corto": "un tipo grande con sombrero y una cicatriz",
+      "alias": [
+        "sully",
+        "moretti",
+        "salvatore",
+        "prestamista",
+        "grandullon",
+        "hombre del sombrero"
+      ],
+      "horario": "09:00-19:00",
+      "animo": "burlon",
+      "voz": {
+        "genero": "m",
+        "tono": 0.75,
+        "velocidad": 0.85
+      },
+      "descripcion": "Un hombre enorme metido en un abrigo caro. Una cicatriz le cruza la mejilla y tiene las manos cruzadas sobre la mesa como si rezara. Sus ojos no se pierden nada.",
+      "presentacion": "El grandullón no se levanta. Señala la silla de enfrente con dos dedos. «Siéntese. Aquí todo el mundo acaba sentándose.»",
+      "declaracion": "Yo presto dinero a gente con mala suerte. Es casi un servicio público. ¿En qué puedo ayudarle, detective?",
+      "personalidad": "Grande, tranquilo, habla despacio y en voz baja. Es amable de una forma que da miedo. Nunca levanta la voz.",
+      "actitud": "Protege su negocio. Si le enseñan la foto de la entrega admitirá que Lou le pagó, porque cobrar una deuda no es delito, pero jamás dirá saber de dónde salió el dinero.",
+      "trasfondo": "Lleva veinte años en el puerto. Le gusta la ópera y el café muy cargado.",
+      "temas": [
+        "el puerto",
+        "su negocio",
+        "Lou"
+      ],
+      "retrato": {
+        "piel": "media",
+        "pelo": "corto",
+        "color_pelo": "negro",
+        "sombrero": "fedora",
+        "cicatriz": true,
+        "ropa": "abrigo",
+        "cuello": "corbata",
+        "cara": "ancha",
+        "cigarro": true
+      },
+      "evasivas": [
+        "*Remueve el café muy despacio.* No sé de qué me habla.",
+        "Hace usted preguntas raras para ser alguien que necesita salir de aquí de una pieza."
+      ],
+      "temas_conv": [
+        {
+          "id": "t_sully_negocio",
+          "palabras": [
+            "negocio",
+            "prestamo",
+            "prestamos",
+            "intereses",
+            "trabajo",
+            "dinero"
+          ],
+          "respuestas": [
+            "Presto a quien los bancos no miran. Cobro un poco más, porque el riesgo es mío.",
+            "Mis clientes siempre pagan. Es una cuestión de... salud."
+          ],
+          "emocion": "burlon"
+        },
+        {
+          "id": "t_sully_puerto",
+          "palabras": [
+            "puerto",
+            "muelle",
+            "cafe",
+            "ancla",
+            "grua",
+            "barcos"
+          ],
+          "respuestas": [
+            "Este muelle era mío antes de que usted aprendiera a andar. El café también, aunque el letrero diga otra cosa."
+          ]
+        },
+        {
+          "id": "t_sully_opera",
+          "palabras": [
+            "opera",
+            "musica",
+            "cantar",
+            "vera"
+          ],
+          "respuestas": [
+            "*Por primera vez sonríe de verdad.* ¿Le gusta la ópera, detective? Verdi entiende las deudas mejor que nadie."
+          ],
+          "emocion": "sonriente"
+        }
+      ],
+      "reacciones": {
+        "acusacion": [
+          "*Ni se inmuta.* Yo no robo, detective. Cobro. Es muy distinto."
+        ],
+        "amenaza": [
+          "*Se ríe despacio.* Usted me cae bien. No lo estropee."
+        ],
+        "saludo": [
+          "Detective."
+        ],
+        "despedida": [
+          "Vuelva cuando quiera. O mejor, no vuelva."
+        ]
+      },
+      "emociones_reaccion": {
+        "amenaza": "burlon",
+        "acusacion": "neutral"
+      },
+      "hechos": [
+        {
+          "id": "h_sully_cobro",
+          "requiere": [
+            "pista:p_entrega"
+          ],
+          "texto": "*Remueve el café muy despacio.* Veo que ha estado husmeando. Sí, Lou me debía tres mil y me pagó esta mañana. Bonita historia, ¿verdad? De dónde lo sacó no es asunto mío. Yo no pregunto, detective; por eso me va bien.",
+          "resumen": "Admite que Lou le pagó tres mil dólares la mañana del día 1. Dice no saber de dónde salió el dinero.",
+          "palabras": [
+            "lou",
+            "barman",
+            "bolsa",
+            "maleta",
+            "pago",
+            "pagaron",
+            "deuda",
+            "entrega",
+            "foto",
+            "tres mil"
+          ],
+          "emocion": "neutral",
+          "pista": "p_sully_cobro",
+          "esquiva": "¿Lou? Conozco a mucha gente que se llama Lou. Es un nombre muy común en el puerto.",
+          "emocion_esquiva": "burlon"
+        }
+      ],
+      "rol_corto": "Prestamista",
+      "nombre_corto": "Sully Moretti"
+    }
+  },
+  "mostrar": [
+    {
+      "que": "nota",
+      "persona": "lou",
+      "texto": "*Lou palidece. Durante un segundo se le olvida sonreír.* Eso... eso no es mío. Bueno, sí. Sully es un bocazas. Le debo algo de pasta, como medio Puerto Gris. Eso no me convierte en ladrón, jefe.",
+      "revela": [
+        "h_lou_deuda"
+      ],
+      "emocion": "asustado"
+    },
+    {
+      "que": "partitura",
+      "persona": "vera",
+      "texto": "*Vera mira los números y aplasta el cigarrillo.* Está bien. Leo es un desastre con los números. Apunta la combinación en mi partitura porque dice que nadie mira la música. Por lo visto, alguien sí.",
+      "revela": [
+        "h_vera_combinacion"
+      ],
+      "emocion": "enfadado"
+    },
+    {
+      "que": "p_lou_camerino",
+      "persona": "lou",
+      "texto": "*Se pasa el trapo por la frente.* Vale, vale. Le llevé un whisky a Vera antes del pase. Un minuto. Eso no es salir de la barra, es hacer mi trabajo.",
+      "revela": [
+        "h_lou_admite"
+      ],
+      "emocion": "nervioso"
+    },
+    {
+      "que": "p_entrega",
+      "persona": "sully",
+      "revela": [
+        "h_sully_cobro"
+      ],
+      "emocion": "neutral",
+      "texto": "*Mira la foto un buen rato.* Lou me debía tres mil. Me pagó. Bonita historia, ¿verdad? De dónde lo sacó no es asunto mío. Yo no pregunto, detective; por eso me va bien."
+    },
+    {
+      "que": "p_entrega",
+      "persona": "lou",
+      "revela": [
+        "h_lou_confiesa"
+      ],
+      "emocion": "asustado",
+      "texto": "*Se le cae el vaso.* ¿Me han estado siguiendo? *Se sienta en un taburete, sin fuerzas.* Sully me iba a romper las rodillas el viernes, jefe. Era eso o el agua del muelle. Pensaba devolverlo... algún día."
+    },
+    {
+      "que": "nota",
+      "persona": "sully",
+      "emocion": "burlon",
+      "texto": "*Mira la nota y la dobla en cuatro.* Mi letra no es tan fea, detective. Y yo nunca escribo nada."
+    },
+    {
+      "que": "p_vera_lou",
+      "persona": "vera",
+      "revela": [
+        "h_vera_lio",
+        "h_vera_complice"
+      ],
+      "emocion": "triste",
+      "texto": "*Se queda muy quieta. La ceniza del cigarrillo cae sobre el vestido y no se mueve.* Le iban a romper las piernas. Leo tiene más dinero del que puede contar. Yo solo dejé una partitura encima de un montón... No es un delito, ¿verdad?"
+    },
+    {
+      "que": "p_vera_visita",
+      "persona": "vera",
+      "revela": [
+        "h_vera_lio"
+      ],
+      "emocion": "enfadado",
+      "texto": "*Deja la boquilla en el cenicero y te mira por fin a la cara.* Sí. Lou y yo. Leo me paga el piso, pero Lou me hace reír. ¿Contento? Ahora ya tiene algo que contarle a mi casero."
+    },
+    {
+      "que": "p_vera_lou",
+      "persona": "lou",
+      "emocion": "enfadado",
+      "texto": "*Aprieta el trapo hasta que le blanquean los nudillos.* Deje a Vera fuera de esto, jefe. Ella no tiene nada que ver."
+    },
+    {
+      "que": "p_comanda",
+      "persona": "vera",
+      "revela": [
+        "h_vera_copa"
+      ],
+      "emocion": "incomodo",
+      "texto": "*Suspira.* Sí, Lou me trajo un whisky antes del último pase. Es su trabajo, ¿no? Lo dejó en el tocador y se quedó un momento mientras yo me cambiaba detrás del biombo. Ni lo probé."
+    },
+    {
+      "que": "p_vaso",
+      "persona": "vera",
+      "revela": [
+        "h_vera_copa"
+      ],
+      "emocion": "incomodo",
+      "texto": "*Suspira.* Sí, Lou me trajo un whisky antes del último pase. Es su trabajo, ¿no? Lo dejó en el tocador y se quedó un momento mientras yo me cambiaba detrás del biombo. Ni lo probé."
+    }
+  ],
+  "usos": [],
+  "deducciones": [
+    {
+      "id": "d_combinacion",
+      "a": "pista:p_caja",
+      "b": "pista:p_partitura",
+      "titulo": "La combinación estaba en la partitura",
+      "texto": "La caja se abrió sin forzar y los números del margen tienen pinta de combinación. Quien la abrió tuvo que pasar por el camerino de Vera."
+    },
+    {
+      "id": "d_oportunidad",
+      "a": "pista:p_vaso",
+      "b": "pista:p_comanda",
+      "titulo": "Una copa como excusa",
+      "texto": "Alguien llevó un whisky al camerino a las 23:45 y nadie se lo bebió. La copa era una excusa para entrar."
+    },
+    {
+      "id": "d_movil",
+      "a": "persona:lou",
+      "b": "pista:p_nota",
+      "titulo": "Lou necesita tres mil dólares",
+      "texto": "Lou debe dinero a un prestamista que le ha puesto fecha límite. Eso es un móvil."
+    },
+    {
+      "id": "d_pago",
+      "a": "pista:p_entrega",
+      "b": "pista:p_nota",
+      "titulo": "La bolsa era el pago",
+      "texto": "Sully le dio a Lou un plazo para pagar tres mil dólares. Al día siguiente del robo, Lou le entrega una bolsa. Las cuentas cuadran."
+    }
+  ],
+  "acusacion": {
+    "sospechosos": [
+      "lou",
+      "vera",
+      "castillo",
+      "sully"
+    ],
+    "culpable": "lou",
+    "movil": {
+      "opciones": [
+        "Pagar una deuda con un prestamista",
+        "Celos por la relación entre Vera y Castillo",
+        "Vengarse de Castillo por un sueldo miserable",
+        "Cobrar el seguro del club"
+      ],
+      "correcta": 0
+    },
+    "metodo": {
+      "opciones": [
+        "Leyó la combinación apuntada en la partitura de Vera",
+        "Forzó la cerradura con herramientas",
+        "Le robó la combinación a Castillo de su agenda",
+        "Castillo se dejó la caja abierta"
+      ],
+      "correcta": 0
+    },
+    "pruebas_clave": [
+      "p_partitura",
+      "p_combinacion",
+      "p_lou_camerino",
+      "p_lou_miente",
+      "p_nota",
+      "p_lou_deuda",
+      "p_comanda",
+      "p_vaso",
+      "p_llamada",
+      "p_lou_bolsa",
+      "p_entrega",
+      "p_huellas_partitura",
+      "p_sully_cobro",
+      "p_lou_confiesa",
+      "p_vera_lou",
+      "p_vera_visita",
+      "p_vera_confiesa"
+    ],
+    "minimo_pruebas": 3,
+    "max_pruebas": 4,
+    "finales": {
+      "perfecto": [
+        "Pones sobre la mesa la partitura, la foto del Café Ancla y la grabación del camerino. Lou se derrumba primero; Vera aguanta un minuto más, lo justo para encender un último cigarrillo.",
+        "La mayor parte del dinero aparece en casa de Sully, que jura que era el pago de una deuda legal. Castillo te paga lo acordado y no vuelve a apuntar números en una partitura."
+      ],
+      "sin_pruebas": [
+        "Señalas al hombre correcto, pero el abogado de Lou desmonta tu historia en diez minutos. Sale del juzgado con la misma sonrisa con la que te sirvió el primer café.",
+        "Una semana después, Lou desaparece de la ciudad. Sully también lo está buscando."
+      ],
+      "equivocado": [
+        "Tu acusación cae como una piedra en el puerto. La persona que señalaste pasa la noche en el calabozo y Castillo te despide antes del desayuno.",
+        "Tres días después, Lou deja el club sin despedirse. Nadie vuelve a ver los cuatro mil dólares."
+      ],
+      "tarde": [
+        "Lou Brennan deja Puerto Gris el domingo en el primer autobús. Sully cobró, Castillo perdió cuatro mil dólares y tú, tu reputación."
+      ],
+      "parcial": [
+        "Lou Brennan carga con el robo. Pero Vera Lane sigue cantando en el Medianoche cada noche, y cuando pasas por delante del cartel tienes la sensación de que se ríe de ti.",
+        "Castillo te paga la mitad. «Algo no cuadra, sabueso», te dice. Y tiene razón: la partitura no estaba encima del montón por casualidad."
+      ]
+    },
+    "complice": "vera"
+  },
+  "solucion": [
+    "Lou Brennan le debía tres mil dólares a Sully, un prestamista del puerto, y el plazo vencía el viernes.",
+    "Vera Lane, la cantante, tenía un lío con Lou y sabía que Sully le iba a hacer daño. Castillo apuntaba la combinación en una de sus partituras; aquella noche Vera la dejó encima del montón, a la vista, y le pidió a Lou que le llevara un whisky al camerino. No lo tocó, pero esa copa fue la excusa perfecta.",
+    "A las 23:45 Lou apuntó en el libro un whisky «para el camerino» como excusa, se lo llevó a Vera y memorizó los números mientras ella se cambiaba detrás del biombo, sin mirar, como habían acordado.",
+    "Durante el último pase, con todo el club mirando a Vera, entró en la oficina, abrió la caja y escondió el dinero en la cámara de la barra. Después tiró la nota de Sully a la basura del callejón, por si alguien le registraba.",
+    "A las 04:20, ya solo en el club, Lou llamó a Sully para citarse. A las 04:45 sacó la bolsa de la cámara del hielo y se la llevó a su pensión. A las once de la mañana se la entregó a Sully en el Café Ancla. Si lo vigilabas en ese momento, lo viste todo; si no, el dinero se esfumó y tuviste que demostrarlo con lo demás."
+  ],
+  "reloj": {
+    "inicio": "1 02:30",
+    "limite": "3 23:00",
+    "texto_limite": [
+      "El sábado por la noche, Leo Castillo pierde la paciencia y llama a la policía. Tu caso termina en una carpeta de cartón, en el fondo de un cajón de comisaría."
+    ]
+  },
+  "dinero_inicial": 200,
+  "herramientas": [
+    "seguimiento",
+    "camara",
+    "escucha",
+    "archivo",
+    "laboratorio"
+  ],
+  "eventos": [
+    {
+      "id": "e_llamada",
+      "cuando": "1 04:20",
+      "visible_para": [
+        {
+          "herramienta": "escucha",
+          "objetivo": "sala",
+          "informe": {
+            "titulo": "Micrófono de la sala: una llamada",
+            "texto": "04:20. El club está vacío salvo por Lou Brennan. Se oye marcar un número en el teléfono de la barra. «Sully, soy Lou. Lo tengo. Todo. A las once en el Café Ancla, en el muelle nueve. No, aquí no, ¿estás loco?» Cuelga. Se sirve algo. Silencio.",
+            "imagen": "telefono",
+            "pista": "p_llamada",
+            "otorga": [
+              "conoce_muelle"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_saca_bolsa",
+      "cuando": "1 04:45",
+      "visible_para": [
+        {
+          "herramienta": "camara",
+          "objetivo": "sala",
+          "informe": {
+            "titulo": "Fotos de la sala",
+            "texto": "En una de las fotos de las 04:45 se ve a Lou agachado detrás de la barra, sacando una bolsa de deporte de la cámara del hielo. En la siguiente ya no hay nadie.",
+            "imagen": "maleta",
+            "pista": "p_lou_bolsa"
+          }
+        },
+        {
+          "herramienta": "escucha",
+          "objetivo": "sala",
+          "informe": {
+            "titulo": "Micrófono de la sala: ruidos",
+            "texto": "04:45. Una puerta metálica que se abre, hielo que cae al suelo, una cremallera. Lou silba algo desafinado. Pasos hacia la puerta de servicio.",
+            "imagen": "maleta"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_sale_bolsa",
+      "cuando": "1 04:50",
+      "visible_para": [
+        {
+          "herramienta": "camara",
+          "objetivo": "callejon",
+          "informe": {
+            "titulo": "Fotos del callejón",
+            "texto": "04:50. Lou Brennan sale por la puerta de servicio con una bolsa de deporte bajo el brazo. Mira dos veces a cada lado antes de perderse en la lluvia.",
+            "imagen": "maleta",
+            "pista": "p_lou_bolsa"
+          }
+        },
+        {
+          "herramienta": "seguimiento",
+          "objetivo": "lou",
+          "informe": {
+            "titulo": "Mickey: el barman y una bolsa",
+            "texto": "«Jefe, el barman cerró a las cinco menos diez y salió por detrás con una bolsa de deporte. No la soltó ni para encender el cigarro. Se la llevó a su pensión de la calle Faro. Sigo con él.»",
+            "imagen": "maleta",
+            "pista": "p_lou_bolsa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_entrega",
+      "cuando": "1 11:00",
+      "otorga": [
+        "dinero_entregado"
+      ],
+      "visible_para": [
+        {
+          "herramienta": "seguimiento",
+          "objetivo": "lou",
+          "informe": {
+            "titulo": "Mickey: el barman se ha visto con alguien",
+            "texto": "«El barman durmió hasta las diez. A las once entró en el Café Ancla, en el muelle nueve, con la bolsa de deporte. Se sentó con un tipo grande de sombrero y una cicatriz en la mejilla, le pasó la bolsa por debajo de la mesa y se fue sin tocar el café. Le hice una foto al grandullón. En el puerto le llaman Sully.»",
+            "persona": "sully",
+            "identifica": "sully",
+            "pista": "p_entrega",
+            "otorga": [
+              "conoce_muelle"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_camerino",
+      "cuando": "1 22:30",
+      "visible_para": [
+        {
+          "herramienta": "escucha",
+          "objetivo": "camerino",
+          "informe": {
+            "titulo": "Micrófono del camerino",
+            "texto": "22:30. Una puerta. Voz de Vera, baja: «¿Te ha visto alguien?» Lou: «Nadie. El sabueso ese anda haciendo preguntas.» Vera: «Te dije que dejaría la partitura encima, Lou, no que la dejaras manchada de whisky, idiota.» Silencio. Un beso largo. «Mañana a las dos, en tu pensión.»",
+            "imagen": "telefono",
+            "pista": "p_vera_lou"
+          }
+        },
+        {
+          "herramienta": "camara",
+          "objetivo": "camerino",
+          "informe": {
+            "titulo": "Fotos del camerino",
+            "texto": "22:30. Lou entra en el camerino con las manos vacías. En la foto siguiente, Vera le tiene cogido por la pajarita y le está besando.",
+            "imagen": "foto",
+            "otorga": [
+              "sabe_lio"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_pension",
+      "cuando": "2 14:00",
+      "visible_para": [
+        {
+          "herramienta": "seguimiento",
+          "objetivo": "vera",
+          "informe": {
+            "titulo": "Mickey: la cantante tiene una cita",
+            "texto": "«A las dos la cantante entró en una pensión de mala muerte de la calle Faro, con pañuelo y gafas oscuras, como en las películas. Salió a las cuatro con el pelo deshecho. Pregunté al portero: en el tercero vive un tal Lou Brennan.»",
+            "imagen": "foto",
+            "pista": "p_vera_visita"
+          }
+        },
+        {
+          "herramienta": "seguimiento",
+          "objetivo": "lou",
+          "informe": {
+            "titulo": "Mickey: visita en la pensión",
+            "texto": "«A las dos llegó a la pensión del barman una mujer con pañuelo y gafas oscuras. No se quitó las gafas, pero esas piernas las he visto en el cartel del Medianoche: la cantante. Se fue a las cuatro.»",
+            "imagen": "foto",
+            "pista": "p_vera_visita"
+          }
+        }
+      ]
+    }
+  ],
+  "rutinas": {
+    "seguimiento:lou": "Mickey te llama: «El barman hace vida de búho: pensión, cama, cafetería, club. Ni una visita. Si escondía algo, ya no lo tiene.»",
+    "seguimiento:vera": "Mickey te llama: «La cantante durmió hasta las dos, compró flores en la calle Mayor, tomó un té con el señor Castillo y a las ocho estaba en el club. Una vida aburrida, jefe.»",
+    "seguimiento:sully": "Mickey te llama: «El tal Sully no sale del Café Ancla. Gente que entra, deja un sobre y se va. Lo que usted ya se imagina.»"
+  },
+  "resultados": [
+    {
+      "herramienta": "archivo",
+      "objetivo": "lou",
+      "informe": {
+        "titulo": "Ficha de Lou Brennan",
+        "texto": "Kowalski te llama: «Lou Brennan. Multado en el 45 por apuestas ilegales en el hipódromo. Desde entonces, nada... oficialmente.»",
+        "imagen": "documento",
+        "pista": "p_lou_ficha"
+      }
+    },
+    {
+      "herramienta": "archivo",
+      "objetivo": "vera",
+      "informe": {
+        "titulo": "Ficha de Vera Lane",
+        "texto": "Kowalski te llama: «Vera Lane, nacida Vera Lanzetti en Nueva Orleans. Ni una mancha. Las cantantes guapas no suelen necesitarlas.»",
+        "imagen": "documento"
+      }
+    },
+    {
+      "herramienta": "archivo",
+      "objetivo": "castillo",
+      "informe": {
+        "titulo": "Ficha de Leo Castillo",
+        "texto": "Kowalski te llama: «Leo Castillo, limpio. Demasiado limpio para un dueño de club, si me preguntas. Pero eso no es delito.»",
+        "imagen": "documento"
+      }
+    },
+    {
+      "herramienta": "archivo",
+      "objetivo": "sully",
+      "informe": {
+        "titulo": "Ficha de Sully Moretti",
+        "texto": "Kowalski baja la voz: «Salvatore Moretti, Sully. Prestamista. Dos detenciones por extorsión, ninguna condena: los testigos siempre se arrepienten. Atiende en el Café Ancla, muelle nueve. Ten cuidado con ese.»",
+        "imagen": "documento",
+        "pista": "p_sully_ficha",
+        "otorga": [
+          "conoce_muelle"
+        ]
+      }
+    },
+    {
+      "herramienta": "laboratorio",
+      "objetivo": "partitura",
+      "informe": {
+        "titulo": "Laboratorio: la partitura",
+        "texto": "El doctor Ferris: «Huellas de la cantante y de Castillo por todas partes. Pero en el margen, justo encima de los números, hay unas frescas de otra persona que está en nuestro archivo: Lou Brennan.»",
+        "imagen": "huella",
+        "pista": "p_huellas_partitura"
+      }
+    },
+    {
+      "herramienta": "laboratorio",
+      "objetivo": "nota",
+      "informe": {
+        "titulo": "Laboratorio: la nota arrugada",
+        "texto": "El doctor Ferris: «Dos juegos de huellas. Unas de Lou Brennan. Las otras, de un tal Salvatore Moretti, Sully, fichado por extorsión. Opera en el muelle nueve.»",
+        "imagen": "huella",
+        "identifica": "sully",
+        "pista": "p_sully_ficha",
+        "otorga": [
+          "conoce_muelle"
+        ]
+      }
+    }
+  ],
+  "despacho": "despacho",
+  "viaje_minutos": 20,
+  "honorarios": {
+    "maximo": 1000,
+    "minimo": 300,
+    "completo_hasta": "1 20:00"
+  }
+}

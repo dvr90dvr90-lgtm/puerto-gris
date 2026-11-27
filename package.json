@@ -1,0 +1,14 @@
+{
+  "name": "puerto-gris",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aventura de texto noir de detectives con IA",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}

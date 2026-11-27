@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Puerto Gris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Portada -->
+  <section id="portada">
+    <div class="portada-caja">
+      <p class="portada-ante">Archivos de un detective privado</p>
+      <h1>Puerto Gris</h1>
+      <p class="portada-sub">Una ciudad donde siempre llueve y nadie dice toda la verdad.</p>
+      <div id="lista-casos"></div>
+      <p id="portada-ia" class="portada-ia"></p>
+    </div>
+  </section>
+
+  <!-- Juego -->
+  <div id="juego" class="oculto">
+    <header id="cabecera">
+      <div class="cabecera-titulo">
+        <span class="logo">Puerto Gris</span>
+        <span id="titulo-caso"></span>
+      </div>
+      <div id="estado-caso">
+        <span id="lugar-actual"></span>
+        <span id="reloj" title="Día y hora del caso"></span>
+        <span id="cuenta" title="Tiempo restante y honorarios si cierras el caso ahora"></span>
+        <span id="dinero" title="Dinero para gastos"></span>
+      </div>
+      <nav>
+        <button id="btn-libreta" title="Libreta (Alt+L)">Libreta</button>
+        <button id="btn-acusar" class="rojo">Cerrar el caso</button>
+        <button id="btn-ajustes" class="pequeno" title="Ajustes" aria-label="Ajustes">⚙</button>
+        <div id="ajustes">
+          <button id="btn-ia" class="pequeno" title="Activar o desactivar la IA"></button>
+          <button id="btn-voces" class="pequeno" title="Voces de los personajes"></button>
+          <span class="sonido-ctrl">
+            <button id="btn-sonido" class="pequeno" title="Activar o silenciar el sonido"></button>
+            <input id="volumen" type="range" min="0" max="1" step="0.05" title="Volumen">
+          </span>
+          <button id="btn-menu" class="pequeno" title="Volver a la portada">Menú</button>
+        </div>
+      </nav>
+    </header>
+    <div id="destinos"></div>
+
+    <main>
+      <section id="consola">
+        <div id="escenario">
+          <div id="escena"></div>
+          <svg id="figuras" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice"></svg>
+          <svg id="zonas" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice"></svg>
+          <svg id="interactivos" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice"></svg>
+          <div id="primer-plano"></div>
+          <div id="rotulo-lugar"></div>
+        </div>
+        <div id="botones-despacho"></div>
+        <div id="log" aria-live="polite"></div>
+        <form id="form-cmd" autocomplete="off">
+          <span class="prompt">&gt;</span>
+          <input id="cmd" placeholder="¿Qué haces, detective?" spellcheck="false">
+          <span id="pensando" class="oculto">pensando…</span>
+        </form>
+      </section>
+
+      <aside id="libreta" class="oculto">
+        <div class="libreta-tapa">
+          <div class="pestanas">
+            <button data-tab="pistas" class="activa">Pistas</button>
+            <button data-tab="declaraciones">Declaraciones</button>
+            <button data-tab="informes">Informes</button>
+            <button data-tab="deducciones">Deducciones</button>
+            <button data-tab="notas">Notas</button>
+            <button id="btn-cerrar-libreta" title="Cerrar la libreta" aria-label="Cerrar la libreta">✕</button>
+          </div>
+          <div id="libreta-contenido"></div>
+          <textarea id="libreta-notas" class="oculto" placeholder="Apunta aquí tus sospechas, horarios, contradicciones…"></textarea>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Pizarra de corcho -->
+  <section id="pizarra" class="oculto">
+    <div class="pizarra-barra">
+      <strong>Pizarra del caso</strong>
+      <button id="btn-hilo">Unir con hilo</button>
+      <button id="btn-nota">+ Nota</button>
+      <span id="pizarra-ayuda">Arrastra las fotos. Toca una foto para ver los detalles. Con «Unir con hilo» puedes unir y cortar hilos.</span>
+      <button id="btn-cerrar-pizarra" class="pequeno">Cerrar ✕</button>
+    </div>
+    <div id="corcho-scroll">
+      <div id="corcho">
+        <svg id="hilos"></svg>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal" class="oculto"><div class="modal-caja"></div></div>
+  <div id="avisos"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
