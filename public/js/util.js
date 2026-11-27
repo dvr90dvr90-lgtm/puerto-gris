@@ -1,5 +1,13 @@
 // Pequeñas utilidades compartidas.
 
+/** Pantalla táctil (móvil o tableta): no conviene abrir el teclado sin que el jugador lo pida. */
+export const esTactil = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+
+/** Pone el foco en la línea de comandos solo con ratón y teclado; en el móvil abriría el teclado. */
+export function enfocarComando() {
+  if (!esTactil) document.getElementById('cmd')?.focus();
+}
+
 /**
  * Almacenamiento de partidas y preferencias. Usa localStorage si el navegador lo permite;
  * si no (algunos visores incrustados lo bloquean), guarda en memoria mientras dure la visita.

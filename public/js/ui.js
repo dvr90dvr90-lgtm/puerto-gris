@@ -4,7 +4,7 @@ import { retrato, ilustracion } from './art.js';
 import { escena } from './escenas.js';
 import { CATALOGO, fecha, aMinutos, duracion } from './herramientas.js';
 import { silueta } from './escenas.js';
-import { escaparHTML, formatear } from './util.js';
+import { escaparHTML, formatear, enfocarComando } from './util.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -413,13 +413,13 @@ export class UI {
   abrirPizarra() {
     if (!this.juego?.enDespacho()) return this.aviso('La pizarra está en tu despacho');
     $('#pizarra').classList.remove('oculto');
-    this.pizarra.dibujarHilos();
+    this.pizarra.alAbrir();
   }
 
   cerrarPizarra() {
     $('#pizarra').classList.add('oculto');
     this.pizarra.alternarModoHilo(false);
-    $('#cmd').focus();
+    enfocarComando();
   }
 
   detalleCarta(id) {
@@ -464,7 +464,7 @@ export class UI {
 
   cerrarModal() {
     $('#modal').classList.add('oculto');
-    if ($('#pizarra').classList.contains('oculto')) $('#cmd').focus();
+    if ($('#pizarra').classList.contains('oculto')) enfocarComando();
   }
 
   // ------------------------------------------------------------ acusación

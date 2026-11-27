@@ -2,7 +2,8 @@
 import { Juego } from './engine.js';
 import { UI } from './ui.js';
 import { IA } from './ia.js';
-import { escaparHTML, almacen } from './util.js';
+import { escaparHTML, almacen, enfocarComando } from './util.js';
+import { Dictado } from './dictado.js';
 import { Sonido } from './audio.js';
 import { Voces } from './voces.js';
 
@@ -129,7 +130,7 @@ async function abrir(archivo) {
   $('#cmd').disabled = Boolean(juego.estado.final);
   pintarBotonIA();
   juego.empezar();
-  $('#cmd').focus();
+  enfocarComando();
 }
 
 ui.alSalir = portada;
@@ -145,29 +146,36 @@ document.addEventListener('click', (e) => {
 });
 
 // Botones (destinos, objetos del despacho): ejecutan la acción como si la hubieras escrito.
+// Mientras el juego procesa una orden la línea queda en solo lectura (no se desactiva:
+// en el móvil eso cerraría el teclado a cada frase).
+let ocupado = false;
 ui.alAccion = async (accion, eco) => {
   const input = $('#cmd');
-  if (!juego || input.disabled) return;
-  input.disabled = true;
+  if (!juego || ocupado || input.disabled) return;
+  ocupado = input.readOnly = true;
   await juego.accionDirecta(accion, eco);
+  ocupado = input.readOnly = false;
   input.disabled = Boolean(juego.estado.final);
-  input.focus();
+  enfocarComando();
 };
 
 $('#form-cmd').addEventListener('submit', async (e) => {
   e.preventDefault();
   const input = $('#cmd');
   const texto = input.value.trim();
-  if (!texto || !juego) return;
+  if (!texto || !juego || ocupado) return;
+  const conTeclado = document.activeElement === input;
   historial.push(texto);
   posHistorial = historial.length;
   input.value = '';
-  input.disabled = true;
+  ocupado = input.readOnly = true;
   $('#pensando').classList.toggle('oculto', !ia.activa);
   await juego.procesar(texto);
   $('#pensando').classList.add('oculto');
+  ocupado = input.readOnly = false;
   input.disabled = Boolean(juego.estado.final);
-  input.focus();
+  if (conTeclado && !input.disabled) input.focus();
+  else enfocarComando();
 });
 
 $('#cmd').addEventListener('keydown', (e) => {
@@ -180,6 +188,54 @@ $('#cmd').addEventListener('keydown', (e) => {
     e.preventDefault();
   }
 });
+
+// ---------------------------------------------------------------- altura visible real
+// En el móvil el teclado tapa media pantalla; ajustamos el juego al hueco que queda para no perder nada de vista.
+const vv = window.visualViewport;
+let altoMaximo = 0;
+function ajustarAlto() {
+  const alto = Math.round(vv ? vv.height : window.innerHeight);
+  altoMaximo = Math.max(altoMaximo, alto);
+  const raiz = document.documentElement.style;
+  raiz.setProperty('--alto', `${alto}px`);
+  raiz.setProperty('--arriba', `${Math.round(vv ? vv.offsetTop : 0)}px`);
+  document.body.classList.toggle('teclado', alto < altoMaximo * 0.78);
+  const log = $('#log');
+  log.scrollTop = log.scrollHeight;
+}
+vv?.addEventListener('resize', ajustarAlto);
+vv?.addEventListener('scroll', ajustarAlto);
+window.addEventListener('resize', ajustarAlto);
+window.addEventListener('orientationchange', () => { altoMaximo = 0; setTimeout(ajustarAlto, 300); });
+ajustarAlto();
+
+// ---------------------------------------------------------------- dictado por voz
+const dictado = new Dictado();
+if (dictado.disponible) {
+  const boton = $('#btn-micro');
+  const input = $('#cmd');
+  boton.classList.remove('oculto');
+  boton.addEventListener('click', () => {
+    if (dictado.escuchando) return dictado.parar();
+    if (!juego || ocupado || input.disabled) return;
+    voces.callar();
+    const antes = input.placeholder;
+    boton.classList.add('escuchando');
+    input.placeholder = 'Te escucho…';
+    dictado.escuchar({
+      alParcial: (t) => (input.value = t),
+      alFinal: (t) => {
+        input.value = t;
+        if (t.trim()) $('#form-cmd').requestSubmit();
+      },
+      alTerminar: () => {
+        boton.classList.remove('escuchando');
+        input.placeholder = antes;
+      },
+      alError: (e) => ui.aviso(e === 'not-allowed' || e === 'service-not-allowed' ? 'El navegador no deja usar el micrófono' : 'No te he entendido. Prueba otra vez.'),
+    });
+  });
+}
 
 await ia.comprobar();
 portada();

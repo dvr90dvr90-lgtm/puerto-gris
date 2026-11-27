@@ -247,9 +247,10 @@ svg .rv-ojos { animation: rv-parpadeo 5.5s infinite; }
   font-family: var(--maquina);
 }
 #pizarra-ayuda { color: var(--tenue); font-size: 13px; flex: 1; font-family: var(--mono); }
-#corcho-scroll { flex: 1; overflow: auto; }
+#corcho-scroll { flex: 1; overflow: auto; touch-action: pan-x pan-y; overscroll-behavior: contain; }
+#corcho-tam { position: relative; width: 2400px; height: 1600px; overflow: hidden; }
 #corcho {
-  position: relative; width: 2400px; height: 1600px;
+  position: absolute; left: 0; top: 0; width: 2400px; height: 1600px; transform-origin: 0 0;
   background-color: #8a6239;
   background-image:
     radial-gradient(rgba(0,0,0,.18) 1px, transparent 1.5px),
@@ -403,7 +404,7 @@ svg .rv-ojos { animation: rv-parpadeo 5.5s infinite; }
   #libreta-contenido, #libreta-notas { padding-left: 46px; }
 
   .pizarra-barra { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
-  #pizarra-ayuda { order: 5; width: 100%; font-size: 11px; }
+  #pizarra-ayuda { order: 5; flex: 1 1 100%; font-size: 11px; }
 
   #modal { padding: 8px; }
   .modal-caja { padding: 18px 16px; max-height: 92dvh; }
@@ -425,4 +426,27 @@ svg .rv-ojos { animation: rv-parpadeo 5.5s infinite; }
   }
   #botones-despacho button { font-size: 13px; padding: 8px 4px; line-height: 1.15; }
   #botones-despacho small { display: block; font-family: var(--mono); font-size: 10px; color: var(--tenue); margin-top: 2px; }
+}
+
+/* ================================================================ altura real visible (teclado del móvil) */
+html, body { overscroll-behavior: none; }
+#juego, #pizarra, #modal { top: var(--arriba, 0px); bottom: auto; height: var(--alto, 100%); }
+#btn-micro { font-size: 18px; padding: 4px 10px; border-color: #4a4740; line-height: 1; }
+#btn-micro.escuchando { background: var(--rojo); border-color: var(--rojo-claro); animation: latir .7s ease-in-out infinite alternate; }
+.zoom { display: inline-flex; gap: 4px; }
+.zoom button { min-width: 38px; }
+
+@media (max-width: 760px) {
+  #libreta { top: var(--arriba, 0px); bottom: auto; height: var(--alto, 100%); }
+  /* Con el teclado abierto se compacta todo para que la escena, los botones y el texto sigan a la vista. */
+  body.teclado #estado-caso, body.teclado #destinos .etiqueta { display: none; }
+  body.teclado #cabecera { padding: 4px 10px; }
+  body.teclado #destinos { padding: 4px 10px; }
+  body.teclado #destinos button { padding: 4px 10px; font-size: 13px; }
+  body.teclado #botones-despacho:not(:empty) { padding: 4px 10px; }
+  body.teclado #botones-despacho small { display: none; }
+  body.teclado #escenario { max-height: 24vh; }
+  body.teclado #form-cmd { padding-bottom: 8px; }
+  .pizarra-barra .zoom { order: 4; }
+  .pizarra-barra button { font-size: 13px; padding: 6px 10px; }
 }

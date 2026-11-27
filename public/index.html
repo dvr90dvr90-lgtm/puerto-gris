@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#0b0b0c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -69,7 +69,8 @@
         <div id="log" aria-live="polite"></div>
         <form id="form-cmd" autocomplete="off">
           <span class="prompt">&gt;</span>
-          <input id="cmd" placeholder="¿Qué haces, detective?" spellcheck="false">
+          <input id="cmd" placeholder="¿Qué haces, detective?" spellcheck="false" enterkeyhint="send">
+          <button id="btn-micro" type="button" class="oculto" title="Dictar con el micrófono" aria-label="Dictar con el micrófono">🎤</button>
           <span id="pensando" class="oculto">pensando…</span>
         </form>
       </section>
@@ -97,12 +98,20 @@
       <strong>Pizarra del caso</strong>
       <button id="btn-hilo">Unir con hilo</button>
       <button id="btn-nota">+ Nota</button>
+      <span class="zoom">
+        <button id="btn-zoom-menos" title="Alejar" aria-label="Alejar">−</button>
+        <button id="btn-zoom-ajustar" title="Ver todo" aria-label="Ver todo">Ver todo</button>
+        <button id="btn-ordenar" title="Colocar las fotos en cuadrícula">Ordenar</button>
+        <button id="btn-zoom-mas" title="Acercar" aria-label="Acercar">+</button>
+      </span>
       <span id="pizarra-ayuda">Arrastra las fotos. Toca una foto para ver los detalles. Con «Unir con hilo» puedes unir y cortar hilos.</span>
       <button id="btn-cerrar-pizarra" class="pequeno">Cerrar ✕</button>
     </div>
     <div id="corcho-scroll">
-      <div id="corcho">
-        <svg id="hilos"></svg>
+      <div id="corcho-tam">
+        <div id="corcho">
+          <svg id="hilos"></svg>
+        </div>
       </div>
     </div>
   </section>
